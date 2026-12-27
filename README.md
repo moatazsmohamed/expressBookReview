@@ -1,4 +1,22 @@
-# Express Book Review — IBM coursework
+# Express Book Review — IBM Coursework
+
+> **Backend API practice using a small in-memory book catalogue.**
+
+`Node.js · Express · Express Session · JavaScript`
+
+- Public lookups by ISBN, title and author.
+- Registration and sign-in flow for review submissions.
+- Authenticated create/update/delete review routes in the coursework router.
+
+**Identity:** API-only coursework; no separate visual brand or front-end assets in this repository.
+
+**Scope:** Learning exercise with in-memory data and a placeholder test script; not a production service. Original coursework attribution and license preserved.
+
+[Starter application](final_project/index.js) · [API routes](final_project/router/) · [License](LICENSE)
+
+---
+
+## Project documentation
 
 A Node.js and Express book catalog exercise with public lookups and registered-user reviews. The application is under `final_project/` and uses in-memory sample data.
 

@@ -20,7 +20,8 @@ regd_users.post("/login", (req, res) => {
   const username = req.body.username;
   const password = req.body.password;
 
-  if (!username || !password) {
+  if (typeof username !== 'string' || !username.trim() ||
+      typeof password !== 'string' || !password.trim()) {
     return res.status(400).json({ message: "Username and password are required" });
   }
 
@@ -40,10 +41,10 @@ regd_users.put("/auth/review/:isbn", (req, res) => {
   const review = req.body.review;
   const username = req.user ? req.user.data : null;
 
-  if (!books[isbn]) {
+  if (!Object.prototype.hasOwnProperty.call(books, isbn)) {
     return res.status(404).json({ message: `Book with ISBN ${isbn} not found` });
   }
-  if (!review) {
+  if (typeof review !== 'string' || !review.trim()) {
     return res.status(400).json({ message: "A review text is required" });
   }
 
@@ -58,10 +59,10 @@ regd_users.delete("/auth/review/:isbn", (req, res) => {
   const isbn = req.params.isbn;
   const username = req.user ? req.user.data : null;
 
-  if (!books[isbn]) {
+  if (!Object.prototype.hasOwnProperty.call(books, isbn)) {
     return res.status(404).json({ message: `Book with ISBN ${isbn} not found` });
   }
-  if (!books[isbn].reviews[username]) {
+  if (!Object.prototype.hasOwnProperty.call(books[isbn].reviews, username)) {
     return res.status(404).json({ message: "No review by this user was found for this book" });
   }
 

@@ -10,7 +10,7 @@
 
 **Identity:** API-only coursework; no separate visual brand or front-end assets in this repository.
 
-**Scope:** Learning exercise with in-memory data and a placeholder test script; not a production service. Original coursework attribution and license preserved.
+**Scope:** Learning exercise with in-memory data and local integration tests; not a production service. Original coursework attribution and license preserved.
 
 [Starter application](final_project/index.js) · [API routes](final_project/router/) · [License](LICENSE)
 
@@ -43,6 +43,6 @@ Base URL: http://localhost:5000.
 | POST | /customer/login |
 | PUT / DELETE | /customer/auth/review/:isbn |
 
-`final_project/index.js` starts the API and registers the routers. Test with disposable local accounts: search by ISBN or author, sign in, add a review, edit and delete it, and verify rejection without a session. The package test script is a placeholder; there is no verified automated suite here. In-memory data and course authentication are not intended for production.
+`final_project/index.js` starts the API and registers the routers. Test with disposable local accounts: search by ISBN or author, sign in, add a review, edit and delete it, and verify rejection without a session. Run `npm test` from `final_project/` to start an isolated local server and check the public API, authenticated reviews and malformed requests. Leave port 5000 free; the test refuses to use an existing service. In-memory data and course authentication are not intended for production.
 
 Apache-2.0; see [LICENSE](LICENSE).
